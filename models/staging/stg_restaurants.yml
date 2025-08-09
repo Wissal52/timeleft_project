@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_restaurants
+    columns:
+      - name: restaurant_id
+        tests:
+          - not_null
+          - unique
+      - name: avg_meal_price
+        tests:
+          - not_null

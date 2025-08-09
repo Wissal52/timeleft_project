@@ -1,0 +1,96 @@
+version: 2
+
+sources:
+  - name: timeleft
+    description: Raw Timeleft data from BigQuery
+    database: inner-replica-399308  # Votre project ID
+    schema: timeleft  # Votre dataset name
+    tables:
+      - name: ads
+        description: Marketing ad performance data
+        columns:
+          - name: day
+            description: Date of ad performance
+          - name: country_id
+            description: Country where ads ran
+          - name: channel_id
+            description: Marketing channel identifier
+            tests:
+              - not_null
+          - name: spend
+            description: Amount spent on ads
+          - name: conversions
+            description: Number of conversions
+  
+
+      - name: event_user
+        description: User event registrations and cancellations
+        columns:
+          - name: event_firebase_id
+            description: Firebase event identifier
+          - name: user_firebase_id
+            description: Firebase user identifier
+          - name: booked_at
+            description: Booking timestamp
+          - name: canceled_at
+            description: Cancellation timestamp (null if not canceled)
+          - name: event_id
+            description: Event identifier
+          - name: event_at
+            description: Event datetime
+
+      - name: events
+        description: Timeleft events catalog
+        columns:
+          - name: event_id
+            description: Unique event identifier
+            tests:
+              - not_null
+          - name: firebase_id
+            description: Firebase event ID
+          - name: zone_id
+            description: Zone where event takes place
+          - name: city_id
+            description: City where event takes place
+          - name: country_id
+            description: Country where event takes place
+          - name: has_free_drink
+            description: Whether event includes free drink
+          - name: event_at
+            description: Event datetime
+          - name: offer_type
+            description: Type of special offer
+
+      - name: feedback_changelog
+        description: User feedback data
+        columns:
+          - name: event_id
+            description: Event identifier
+          - name: document_id
+            description: Document identifier
+          - name: operation
+            description: Database operation type
+          - name: data
+            description: JSON feedback data
+          - name: old_data
+            description: Previous data state
+          - name: timestamp
+            description: Operation timestamp
+
+      - name: restaurants
+        description: Restaurant catalog
+        columns:
+          - name: restaurant_id
+            description: Unique restaurant identifier
+            tests:
+              - unique
+              - not_null
+          - name: avg_meal_price
+            description: Average meal price
+          - name: city_id
+            description: City where restaurant is located
+          - name: country_id
+            description: Country where restaurant is located
+          - name: zone_id
+            description: Zone where restaurant is located
+            

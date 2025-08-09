@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_event_users
+    columns:
+      - name: event_firebase_id
+        tests:
+          - not_null
+      - name: user_firebase_id
+        tests:
+          - not_null
+      - name: event_id
+        tests:
+          - not_null
+     

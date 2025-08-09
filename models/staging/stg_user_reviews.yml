@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_user_reviews
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+      - name: reviewer_id
+        tests:
+          - not_null
+      - name: user_id
+        tests:
+          - not_null
+   

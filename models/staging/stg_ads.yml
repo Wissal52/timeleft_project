@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_ads
+    columns:
+      - name: ad_date
+        tests:
+          - not_null
+      - name: country_id
+        tests:
+          - not_null
+      - name: channel_id
+        tests:
+          - not_null
+      - name: spend
+        tests:
+          - not_null
+          - not_negative
+      - name: impressions
+        tests:
+          - not_null
+          - not_negative
+      - name: clicks
+        tests:
+          - not_null
+          - not_negative
+      - name: conversions
+        tests:
+          - not_null
+          - not_negative
+      
